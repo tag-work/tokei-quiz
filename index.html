@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="幼児・小学生むけの無料とけいクイズ。アナログ時計の読み方と、曜日・日付・季節・今年の干支を、シールを集めながら覚えられます。5歳から、登録不要・広告なし・オフラインでも遊べます。">
+<link rel="canonical" href="https://tagc.works/tokei-quiz/">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#EDEBFF">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="とけいクイズ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="とけい シールクイズ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="幼児・小学生のとけいクイズ 無料・曜日や日付も｜とけい シールクイズ">
+<meta property="og:description" content="アナログ時計の読み方と、曜日・日付・季節・今年の干支を、シールを集めながら覚えられる4択クイズ。登録不要・広告なし。">
+<meta property="og:image" content="https://tagc.works/tokei-quiz/icons/icon-512.png">
+<meta property="og:url" content="https://tagc.works/tokei-quiz/">
+<meta name="twitter:card" content="summary">
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YF2F6KJ848"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-YF2F6KJ848');</script>
+<title>とけいの読み方・曜日・日付クイズ 無料｜とけい シールクイズ</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication",
+"name":"とけい シールクイズ",
+"alternateName":"幼児・小学生のとけいクイズ",
+"url":"https://tagc.works/tokei-quiz/",
+"description":"幼児・小学生むけの無料とけいクイズ。アナログ時計の読み方と、曜日・日付・季節・今年の干支を、シールを集めながら覚えられます。登録不要・広告なし・オフライン対応。",
+"applicationCategory":"EducationalApplication",
+"applicationSubCategory":"とけいクイズ",
+"operatingSystem":"Web（iOS / Android / PC のブラウザ）",
+"browserRequirements":"JavaScript を有効にしてください",
+"inLanguage":"ja",
+"isAccessibleForFree":true,
+"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},
+"educationalUse":"練習",
+"learningResourceType":"クイズ",
+"teaches":"アナログ時計の読み方、曜日、日付、月と季節、今年の干支",
+"typicalAgeRange":"5-9",
+"audience":{"@type":"EducationalAudience","educationalRole":"student"},
+"featureList":["アナログ時計の4択クイズ（レベル1〜4）","曜日・日付・月・季節・干支のクイズ","1セット10問は同じ問題が出ない","シールずかんで復習","登録不要","広告なし（クイズ画面）","オフライン対応（PWA）","日本時間で判定"],
+"screenshot":"https://tagc.works/tokei-quiz/icons/icon-512.png",
+"author":{"@type":"Person","name":"tagc","url":"https://tagc.works/"},
+"publisher":{"@type":"Person","name":"tagc","url":"https://tagc.works/"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== シリーズ共通トークン（えいご版 index.html の実値） ===== */
+:root{--paper:#EDEBFF;--ink:#2E2350;--pink:#FF6FA5;--sun:#FFD23F;--grass:#3DBE7A;--sky:#57BCF0;--skin:#FFB5A3}
+/* とけい版だけの追加。はりの色は共通パレットから取る */
+:root{--hour:var(--pink);--minute:var(--sky)}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-touch-callout:none;
+  -webkit-user-select:none;user-select:none}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;color:var(--ink);
+  background:var(--paper);
+  background-image:radial-gradient(circle at 15% 8%,#FFFFFF99 0 13px,transparent 14px),
+                   radial-gradient(circle at 84% 30%,#FFFFFF77 0 9px,transparent 10px),
+                   radial-gradient(circle at 40% 70%,#FFFFFF66 0 16px,transparent 17px);
+  background-size:230px 230px;min-height:100vh}
+button{font-family:inherit;color:var(--ink);cursor:pointer}
+.wrap{max-width:420px;margin:0 auto;padding:18px 16px 34px;position:relative}
+
+/* ===== おしりん（えいご版と同一） ===== */
+.mascot{width:92px;height:92px;flex:none;animation:wiggle 2.6s ease-in-out infinite}
+.mascot svg{width:100%;height:100%;overflow:visible;display:block}
+.mascot .body{fill:var(--skin);stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+.mascot .limb{stroke:var(--ink);stroke-width:5;stroke-linecap:round;fill:none}
+.mascot .hand{fill:var(--skin);stroke:var(--ink);stroke-width:5}
+.mascot .crease{stroke:var(--ink);stroke-width:4.5;fill:none;stroke-linecap:round}
+.mascot .eye{fill:var(--ink)}
+.mascot .blush{fill:var(--pink);opacity:.4}
+.mascot .happy-eye,.mascot .mouth-big{opacity:0}
+.mascot .arm{transform-box:view-box}
+.mascot .arm-l{transform-origin:30px 66px}
+.mascot .arm-r{transform-origin:90px 66px}
+.mascot.sm{width:64px;height:64px}
+@keyframes wiggle{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-4px)}}
+
+.mascot.cheer{animation:jump .55s cubic-bezier(.25,1.6,.4,1) 3}
+@keyframes jump{0%{transform:translateY(0) scale(1) rotate(0)}
+  28%{transform:translateY(-24px) scale(1.1,.9) rotate(-7deg)}
+  58%{transform:translateY(0) scale(.92,1.08) rotate(4deg)}
+  100%{transform:translateY(0) scale(1) rotate(0)}}
+.mascot.cheer .mouth-normal{opacity:0}.mascot.cheer .mouth-big{opacity:1}
+.mascot.cheer .eye{opacity:0}.mascot.cheer .happy-eye{opacity:1}
+.mascot.cheer .arm-l{animation:armL .28s ease-out 6 alternate}
+.mascot.cheer .arm-r{animation:armR .28s ease-out 6 alternate}
+@keyframes armL{to{transform:rotate(-42deg)}}
+@keyframes armR{to{transform:rotate(42deg)}}
+.mascot.oops{animation:wob .45s ease-in-out 2}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+
+.talkrow{display:flex;align-items:center;gap:10px;margin:12px 0 14px}
+.bubble{flex:1;position:relative;background:#fff;border:3.5px solid var(--ink);border-radius:20px;
+  padding:12px 14px;box-shadow:0 5px 0 var(--ink);font-size:16px;font-weight:900;line-height:1.35;
+  min-height:62px;display:flex;align-items:center}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-7px;width:14px;height:14px;
+  background:#fff;border-left:3.5px solid var(--ink);border-bottom:3.5px solid var(--ink);
+  transform:rotate(45deg);border-radius:0 0 3px 0}
+
+/* ===== ひょうし ===== */
+.badges{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.badges span{font-size:10.5px;font-weight:700;background:#FFFFFFCC;border:1.5px solid var(--ink);
+  border-radius:999px;padding:4px 9px}
+.hero{position:relative;text-align:center}
+.float{position:absolute;font-size:26px;filter:drop-shadow(0 3px 0 #2E235022);animation:bob 3.4s ease-in-out infinite}
+.f1{top:6px;left:0;transform:rotate(-14deg)}
+.f2{top:0;right:2px;font-size:23px;transform:rotate(12deg);animation-delay:.7s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.titlecard{position:relative;display:inline-block;background:#fff;border:4px solid var(--ink);border-radius:24px;
+  padding:14px 20px 13px;box-shadow:0 7px 0 var(--ink),0 0 0 7px #fff,0 0 0 10px var(--ink);transform:rotate(-2deg)}
+.eyebrow{font-family:"Baloo 2",sans-serif;font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--pink)}
+h1{font-size:29px;font-weight:900;line-height:1.2;margin-top:2px}
+h1 em{font-style:normal;color:var(--pink);display:block}
+.age{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:900;background:var(--sun);
+  border:2px solid var(--ink);border-radius:999px;padding:2px 10px}
+
+/* ===== カード類 ===== */
+.card{background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink);
+  padding:14px 13px 15px;margin-top:16px;position:relative;text-align:center}
+.card h2{display:inline-block;background:var(--sun);border:2.5px solid var(--ink);border-radius:999px;
+  padding:3px 13px;font-size:11.5px;font-weight:900;box-shadow:0 3px 0 var(--ink);margin-bottom:10px;white-space:nowrap}
+.clock{display:flex;justify-content:center}
+.clock svg{display:block;max-width:100%;height:auto}
+.qt{font-size:20px;font-weight:900;line-height:1.3;margin-top:4px}
+.qsub{font-size:12.5px;font-weight:700;opacity:.65;margin-top:6px;line-height:1.6}
+.big{font-size:50px;font-weight:900;margin-top:8px;letter-spacing:.02em}
+
+/* ===== こたえボタン ===== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.a{font-size:21px;font-weight:900;background:#F4F3FF;border:3.5px solid var(--ink);border-radius:18px;
+  min-height:86px;padding:12px 6px;box-shadow:0 6px 0 var(--ink);word-break:break-word;line-height:1.25}
+.a:active{transform:translateY(6px);box-shadow:none}
+.a.ok{background:var(--grass);color:#fff}
+.a.ng{background:var(--pink);color:#fff}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.mini{background:#fff;border:3.5px solid var(--ink);border-radius:18px;padding:5px;box-shadow:0 6px 0 var(--ink)}
+.mini:active{transform:translateY(6px);box-shadow:none}
+.mini svg{width:100%;height:auto;display:block}
+.mini.ok{background:var(--grass)} .mini.ng{background:var(--pink)}
+
+/* ===== コース・レベル ===== */
+.courses{display:grid;gap:9px;margin-top:14px}
+.cbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;
+  border:3px solid var(--ink);border-radius:16px;padding:11px 13px;font-size:16px;font-weight:900;
+  box-shadow:0 4px 0 var(--ink);line-height:1.3}
+.cbtn:active{transform:translateY(4px);box-shadow:none}
+.cbtn[aria-pressed="true"]{background:var(--sun)}
+.cbtn .em{font-size:25px;flex:0 0 auto}
+.cbtn small{display:block;font-size:11px;font-weight:700;opacity:.6;margin-top:3px}
+
+.start{display:block;width:100%;font-size:23px;font-weight:900;background:var(--pink);color:#fff;
+  border:4px solid var(--ink);border-radius:24px;padding:17px 10px;box-shadow:0 8px 0 var(--ink);
+  margin-top:16px;animation:tap 2.8s ease-in-out infinite}
+.start:active{transform:translateY(8px);box-shadow:none;animation:none}
+@keyframes tap{0%,88%,100%{transform:none;box-shadow:0 8px 0 var(--ink)}92%{transform:translateY(4px);box-shadow:0 4px 0 var(--ink)}}
+.start small{display:block;font-size:11.5px;font-weight:700;margin-top:4px;opacity:.95}
+.linkbtn{display:block;width:100%;font-size:16px;font-weight:900;background:#F4F3FF;
+  border:3.5px solid var(--ink);border-radius:20px;padding:13px;box-shadow:0 5px 0 var(--ink);
+  margin-top:11px;text-align:center}
+.linkbtn:active{transform:translateY(5px);box-shadow:none}
+
+.promo{display:flex;align-items:center;gap:11px;background:#fff;border:3px solid var(--ink);
+  border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 var(--ink);margin-top:12px;
+  text-decoration:none;color:var(--ink)}
+.promo:active{transform:translateY(5px);box-shadow:none}
+.promo .em{font-size:25px}
+.promo b{display:block;font-size:15.5px;font-weight:900}
+.promo i{font-style:normal;font-size:11px;font-weight:700;opacity:.6}
+.promo .arw{margin-left:auto;font-weight:900}
+.foot{text-align:center;font-size:11.5px;font-weight:700;opacity:.6;margin-top:22px;line-height:1.9}
+.foot a{color:var(--ink)}
+
+/* ===== クイズ画面 ===== */
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.quit{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:6px 12px;
+  font-size:13px;font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.quit:active{transform:translateY(3px);box-shadow:none}
+.medal{font-size:13px;font-weight:900;background:var(--sun);border:2.5px solid var(--ink);
+  border-radius:999px;padding:6px 12px;box-shadow:0 3px 0 var(--ink)}
+.page{margin-left:auto;font-size:12px;font-weight:900;opacity:.6}
+.pbar{height:15px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.pbar i{display:block;height:100%;background:var(--grass);transition:width .3s}
+.streak{text-align:center;font-size:13px;font-weight:900;color:var(--ink);min-height:18px;margin-bottom:4px}
+.msg{text-align:center;font-size:19px;font-weight:900;margin-top:12px;min-height:26px}
+.hintbtn{display:block;margin:12px auto 0;font-size:13px;font-weight:700;background:#fff;
+  border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 var(--ink)}
+.hintbtn:active{transform:translateY(3px);box-shadow:none}
+.hinttext{text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:10px;line-height:1.7}
+.next{display:block;width:100%;margin-top:12px;font-size:18px;font-weight:900;background:var(--sky);
+  border:3.5px solid var(--ink);border-radius:20px;padding:15px;box-shadow:0 5px 0 var(--ink)}
+.next:active{transform:translateY(5px);box-shadow:none}
+
+/* ===== シールずかん ===== */
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding:0 0 4px}
+.tab{flex:0 0 auto;font-size:13px;font-weight:700;background:#fff;border:2.5px solid var(--ink);
+  border-radius:999px;padding:6px 12px;box-shadow:0 3px 0 var(--ink)}
+.tab:active{transform:translateY(3px);box-shadow:none}
+.tab[aria-pressed="true"]{background:var(--sun)}
+.book{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  background:#FFFFFFAA;border:3px dashed #2E235066;border-radius:20px;padding:14px 12px}
+.slot{aspect-ratio:1;border-radius:13px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;font-size:11px;font-weight:900;color:#2E235055;line-height:1.2;text-align:center}
+.slot.got{border:2.5px solid var(--ink);background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.slot.gold{border:2.5px solid var(--ink);background:linear-gradient(160deg,#FFE8A8,var(--sun));
+  color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.slot .s{font-size:20px;line-height:1;margin-bottom:2px}
+.count{text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:12px;line-height:1.7}
+.score{font-size:46px;font-weight:900;margin-top:6px}
+
+@media (prefers-reduced-motion:no-preference){
+  .pop{animation:pop .32s ease-out}
+  @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .mascot,.start,.float{animation:none}
+}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===================== 保存 ===================== */
+var mem={};
+function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return (k in mem)?mem[k]:d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){mem[k]=v;}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+
+/* ===================== 日本時間 ===================== */
+function now(){var d=new Date();return new Date(d.getTime()+d.getTimezoneOffset()*60000+9*3600000);}
+function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+
+var WD=['にちようび','げつようび','かようび','すいようび','もくようび','きんようび','どようび'];
+var SEASON=['ふゆ','ふゆ','はる','はる','はる','なつ','なつ','なつ','あき','あき','あき','ふゆ'];
+
+/* ===================== とし・えと =====================
+   えとは 4ねんを「ね」として 12ねんで 1しゅう。2026ねん→(2026-4)%12=6→うま。
+   こどもが わかる よびかた（ね→ねずみ、う→うさぎ、い→いのしし）にしている。 */
+var ETO=[{n:'ねずみ',em:'🐭'},{n:'うし',em:'🐮'},{n:'とら',em:'🐯'},{n:'うさぎ',em:'🐰'},
+         {n:'たつ',em:'🐲'},{n:'へび',em:'🐍'},{n:'うま',em:'🐴'},{n:'ひつじ',em:'🐑'},
+         {n:'さる',em:'🐵'},{n:'とり',em:'🐔'},{n:'いぬ',em:'🐶'},{n:'いのしし',em:'🐗'}];
+function etoIndex(y){ return ((y-4)%12+12)%12; }
+/* れいわ1ねん＝2019ねん。げんごうが かわったら ここを なおす。 */
+function reiwaYear(y){ return y-2018; }
+
+/* ===================== おしりん（えいご版の本家インラインSVG） =====================
+   色は持たせない。.mascot 系のCSSクラスで fill/stroke を当てている。
+   <symbol>/<use> にはしないこと（シャドウDOMでCSSが届かず真っ黒になる）。 */
+var MASCOT='<svg viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg">'+
+'<g class="arm arm-l"><path class="limb" d="M30 66 L13 55"/><circle class="hand" cx="9" cy="52" r="7"/></g>'+
+'<g class="arm arm-r"><path class="limb" d="M90 66 L107 55"/><circle class="hand" cx="111" cy="52" r="7"/></g>'+
+'<path class="limb" d="M48 98 L45 112"/><ellipse class="hand" cx="42" cy="115" rx="10" ry="6"/>'+
+'<path class="limb" d="M72 98 L75 112"/><ellipse class="hand" cx="78" cy="115" rx="10" ry="6"/>'+
+'<path class="body" d="M60 44 C55 24, 36 18, 24 31 C12 44, 15 74, 30 90 C43 103, 56 103, 60 94'+
+' C64 103, 77 103, 90 90 C105 74, 108 44, 96 31 C84 18, 65 24, 60 44 Z"/>'+
+'<path class="crease" d="M60 44 C57 50, 57 55, 60 61"/>'+
+'<ellipse class="blush" cx="29" cy="72" rx="8" ry="5"/>'+
+'<ellipse class="blush" cx="91" cy="72" rx="8" ry="5"/>'+
+'<circle class="eye" cx="41" cy="58" r="5.5"/><circle class="eye" cx="79" cy="58" r="5.5"/>'+
+'<path class="happy-eye" d="M34 60 Q41 51 48 60" fill="none" stroke="#2E2350" stroke-width="4.5" stroke-linecap="round"/>'+
+'<path class="happy-eye" d="M72 60 Q79 51 86 60" fill="none" stroke="#2E2350" stroke-width="4.5" stroke-linecap="round"/>'+
+'<path class="mouth-normal" d="M47 80 Q60 92 73 80" fill="none" stroke="#2E2350" stroke-width="4.5" stroke-linecap="round"/>'+
+'<g class="mouth-big">'+
+'<ellipse cx="60" cy="82" rx="14" ry="10.5" fill="#2E2350"/>'+
+'<ellipse cx="60" cy="87" rx="7" ry="4.5" fill="#FF6FA5"/>'+
+'</g></svg>';
+function oshirin(){ return MASCOT; }
+/* おしりんの反応。せいかい＝おおげさに よろこぶ／まちがい＝おちこませない */
+function mascotReact(cls){
+  var el=document.querySelector('.mascot'); if(!el) return;
+  el.classList.remove('cheer','oops'); void el.offsetWidth; el.classList.add(cls);
+}
+
+/* ===================== 時計の SVG ===================== */
+function clockSVG(h,m,size){
+  var cx=110,cy=110,s='';
+  s+='<svg viewBox="0 0 220 220" width="'+(size||190)+'" height="'+(size||190)+'" role="img" aria-label="とけい">';
+  s+='<circle cx="110" cy="110" r="101" fill="#fff" stroke="#2E2350" stroke-width="7"/>';
+  for(var i=0;i<60;i++){
+    var a=i*6*Math.PI/180,big=(i%5===0),r1=big?84:90,r2=95;
+    s+='<line x1="'+(cx+r1*Math.sin(a))+'" y1="'+(cy-r1*Math.cos(a))+'" x2="'+(cx+r2*Math.sin(a))+'" y2="'+(cy-r2*Math.cos(a))+'" stroke="'+(big?'#2E2350':'#2E235044')+'" stroke-width="'+(big?4.5:2.5)+'" stroke-linecap="round"/>';
+  }
+  for(var n=1;n<=12;n++){
+    var an=n*30*Math.PI/180,rr=67;
+    s+='<text x="'+(cx+rr*Math.sin(an))+'" y="'+(cy-rr*Math.cos(an)+8)+'" text-anchor="middle" font-size="23" font-weight="900" fill="#2E2350" font-family="Zen Maru Gothic, sans-serif">'+n+'</text>';
+  }
+  var ma=m*6*Math.PI/180, ha=((h%12)*30+m*0.5)*Math.PI/180;
+  s+='<line x1="110" y1="110" x2="'+(cx+52*Math.sin(ha))+'" y2="'+(cy-52*Math.cos(ha))+'" stroke="var(--hour)" stroke-width="12" stroke-linecap="round"/>';
+  s+='<line x1="110" y1="110" x2="'+(cx+80*Math.sin(ma))+'" y2="'+(cy-80*Math.cos(ma))+'" stroke="var(--minute)" stroke-width="8" stroke-linecap="round"/>';
+  s+='<circle cx="110" cy="110" r="8" fill="#2E2350"/></svg>';
+  return s;
+}
+function timeLabel(h,m){var hh=((h+11)%12)+1;if(m===0)return hh+'じ';if(m===30)return hh+'じはん';return hh+'じ'+m+'ふん';}
+
+/* ===================== シールずかん =====================
+   えいご版と同じ「1こに3回せいかいで きんいろ」方式。 */
+var BOOKS=[
+  {id:'youbi',name:'ようび',emoji:'📅',items:WD.map(function(w){return {k:w,label:w.replace('ようび',''),s:'📅'};})},
+  {id:'ji',   name:'なんじ',emoji:'🕐',items:(function(){var a=[];for(var i=1;i<=12;i++)a.push({k:'ji'+i,label:i+'じ',s:'🕐'});return a;})()},
+  {id:'fun',  name:'なんふん',emoji:'⏱',items:(function(){var a=[];for(var i=0;i<60;i+=5)a.push({k:'fun'+i,label:i+'ふん',s:'⏱'});return a;})()},
+  {id:'kyou', name:'つき・きせつ',emoji:'🌸',items:(function(){
+      var a=[];for(var i=1;i<=12;i++)a.push({k:'m'+i,label:i+'がつ',s:'📆'});
+      ['はる','なつ','あき','ふゆ'].forEach(function(s){a.push({k:'s'+s,label:s,s:'🌸'});});
+      return a;})()},
+  {id:'eto',  name:'えと',emoji:'🐴',items:ETO.map(function(e,i){return {k:'e'+i,label:e.n,s:e.em};})}
+];
+function getBook(){ return load('tokei_book',{}); }
+function addSticker(key){
+  if(!key) return;
+  var b=getBook(); b[key]=(b[key]||0)+1; save('tokei_book',b);
+}
+
+/* ===================== あそびすぎ ぼうし ===================== */
+var sessionStart=Date.now(), restShown=false;
+function needRest(){ return !restShown && (Date.now()-sessionStart)>15*60*1000; }
+
+/* ===================== 状態 ===================== */
+var app=document.getElementById('app');
+var state={course:'hibi',level:1,i:0,right:0,streak:0,best:0,q:null,locked:false,total:10,hinted:false,
+           deck:[],seen:{}};
+var COURSES=[
+  {id:'hibi', em:'📅',name:'ようびと ひにち',note:'ようび・なんにち・きせつ・とし・えと（5〜6さい）'},
+  {id:'tokei',em:'🕐',name:'とけい',note:'ながい はり・みじかい はりを よむ（レベル1〜4）'}
+];
+var LEVELS=[
+  {n:1,name:'レベル1',note:'ちょうど（5〜6さい）'},
+  {n:2,name:'レベル2',note:'はん も でてくる'},
+  {n:3,name:'レベル3',note:'15ふん・45ふん'},
+  {n:4,name:'レベル4',note:'5ふんずつ ぜんぶ'}
+];
+
+/* ===================== 出題 ===================== */
+function wdChoices(ci){
+  var pool=[0,1,2,3,4,5,6].filter(function(i){return i!==ci;});
+  shuffle(pool);
+  return {choices:shuffle([WD[ci],WD[pool[0]],WD[pool[1]],WD[pool[2]]]),answer:WD[ci]};
+}
+/* 「ようびと ひにち」の しゅつだいパターン。
+   1セット10問は この16しゅるいから かぶらないように くばる（デッキほうしき）。 */
+var HIBI_KINDS=['todayWd','tomorrowWd','yesterdayWd','after2Wd','otoiWd','nextWd','prevWd',
+                'month','nextMonth','monthSeason','season',
+                'date','tomorrowDate','yesterdayDate','part','hour',
+                'year','reiwa','eto','nextEto'];
+var HINT_WD='にち・げつ・か・すい・もく・きん・ど の じゅんばん';
+var HINT_M ='1がつ 2がつ… 12がつ。12の つぎは また 1がつ';
+var HINT_S ='はる＝3・4・5がつ／なつ＝6・7・8がつ／あき＝9・10・11がつ／ふゆ＝12・1・2がつ';
+var HINT_E ='ねずみ・うし・とら・うさぎ・たつ・へび・うま・ひつじ・さる・とり・いぬ・いのしし の じゅんばん';
+
+function etoChoices(i){
+  var pool=[];for(var j=0;j<12;j++) if(j!==i) pool.push(j);
+  shuffle(pool);
+  return shuffle([ETO[i].n,ETO[pool[0]].n,ETO[pool[1]].n,ETO[pool[2]].n]);
+}
+
+function monthChoices(m){
+  var pool=[];for(var i=1;i<=12;i++) if(i!==m) pool.push(i);
+  shuffle(pool);
+  return shuffle([m+'がつ',pool[0]+'がつ',pool[1]+'がつ',pool[2]+'がつ']);
+}
+/* まちがいの せんたくしは こたえの ちかくから えらぶ（28にちより あとでも うきあがらない） */
+function dateChoices(n){
+  var set={},ch=[n+'にち'],g=0;set[n]=1;
+  while(ch.length<4&&g++<200){
+    var off=1+Math.floor(Math.random()*6),x=n+(Math.random()<0.5?-off:off);
+    if(x>=1&&x<=31&&!set[x]){set[x]=1;ch.push(x+'にち');}
+  }
+  while(ch.length<4){var y=1+Math.floor(Math.random()*31);if(!set[y]){set[y]=1;ch.push(y+'にち');}}
+  return shuffle(ch);
+}
+function qHibi(k){
+  var d=now(),t=d.getDay(),m=d.getMonth()+1,dd=d.getDate(),ch,b;
+  /* --- ようび --- */
+  if(k==='todayWd'){ch=wdChoices(t);
+    return {text:'きょうは なんようび？',sub:'ほんとうの きょうだよ',choices:ch.choices,answer:ch.answer,layout:'text',sticker:ch.answer,hint:HINT_WD};}
+  if(k==='tomorrowWd'){ch=wdChoices((t+1)%7);
+    return {text:'あしたは なんようび？',sub:'きょうは '+WD[t],choices:ch.choices,answer:ch.answer,layout:'text',sticker:ch.answer,hint:HINT_WD};}
+  if(k==='yesterdayWd'){ch=wdChoices((t+6)%7);
+    return {text:'きのうは なんようび？',sub:'きょうは '+WD[t],choices:ch.choices,answer:ch.answer,layout:'text',sticker:ch.answer,hint:HINT_WD};}
+  if(k==='after2Wd'){ch=wdChoices((t+2)%7);
+    return {text:'あさっては なんようび？',sub:'きょうは '+WD[t],choices:ch.choices,answer:ch.answer,layout:'text',sticker:ch.answer,hint:HINT_WD};}
+  if(k==='otoiWd'){ch=wdChoices((t+5)%7);
+    return {text:'おとといは なんようび？',sub:'きょうは '+WD[t],choices:ch.choices,answer:ch.answer,layout:'text',sticker:ch.answer,hint:HINT_WD};}
+  if(k==='nextWd'){b=Math.floor(Math.random()*7);ch=wdChoices((b+1)%7);
+    return {text:WD[b]+'の つぎの ひは？',choices:ch.choices,answer:ch.answer,layout:'text',sticker:ch.answer,hint:HINT_WD};}
+  if(k==='prevWd'){b=Math.floor(Math.random()*7);ch=wdChoices((b+6)%7);
+    return {text:WD[b]+'の まえの ひは？',choices:ch.choices,answer:ch.answer,layout:'text',sticker:ch.answer,hint:HINT_WD};}
+  /* --- つき・きせつ --- */
+  if(k==='month')
+    return {text:'きょうは なんがつ？',choices:monthChoices(m),answer:m+'がつ',layout:'text',sticker:'m'+m,hint:HINT_M};
+  if(k==='nextMonth'){b=1+Math.floor(Math.random()*12);var nx=(b%12)+1;
+    return {text:b+'がつの つぎは なんがつ？',choices:monthChoices(nx),answer:nx+'がつ',layout:'text',sticker:'m'+nx,hint:HINT_M};}
+  if(k==='monthSeason'){b=1+Math.floor(Math.random()*12);var sm=SEASON[b-1];
+    return {text:b+'がつは どの きせつ？',choices:shuffle(['はる','なつ','あき','ふゆ']),answer:sm,layout:'text',sticker:'s'+sm,hint:HINT_S};}
+  if(k==='season'){var s=SEASON[m-1];
+    return {text:'いまの きせつは？',sub:'きょうは '+m+'がつ',choices:shuffle(['はる','なつ','あき','ふゆ']),answer:s,layout:'text',sticker:'s'+s,hint:HINT_S};}
+  /* --- とし・えと --- */
+  if(k==='year'){var y=d.getFullYear();
+    return {text:'ことしは なんねん？',sub:'せいれきで こたえてね',
+            choices:shuffle([y+'ねん',(y-1)+'ねん',(y+1)+'ねん',(y+2)+'ねん']),
+            answer:y+'ねん',layout:'text',hint:'カレンダーの いちばん うえに かいてあるよ'};}
+  if(k==='reiwa'){var ry=reiwaYear(d.getFullYear());
+    return {text:'ことしは れいわ なんねん？',sub:'せいれきでは '+d.getFullYear()+'ねん',
+            choices:shuffle(['れいわ'+ry+'ねん','れいわ'+(ry-1)+'ねん','れいわ'+(ry+1)+'ねん','れいわ'+(ry+2)+'ねん']),
+            answer:'れいわ'+ry+'ねん',layout:'text',hint:'せいれきから 2018を ひくと れいわの かず'};}
+  if(k==='eto'){var ei=etoIndex(d.getFullYear());
+    return {text:'ことしは なにどし？',sub:'ことしは '+d.getFullYear()+'ねん',
+            choices:etoChoices(ei),answer:ETO[ei].n,layout:'text',sticker:'e'+ei,hint:HINT_E};}
+  if(k==='nextEto'){var ci=etoIndex(d.getFullYear()),ni=(ci+1)%12;
+    return {text:'らいねんは なにどし？',sub:'ことしは '+ETO[ci].n+'どし',
+            choices:etoChoices(ni),answer:ETO[ni].n,layout:'text',sticker:'e'+ni,hint:HINT_E};}
+  /* --- にちづけ --- */
+  if(k==='date')
+    return {text:'きょうは なんにち？',sub:'ほんとうの きょうだよ',choices:dateChoices(dd),answer:dd+'にち',layout:'text'};
+  if(k==='tomorrowDate'){var n1=addDays(d,1).getDate();
+    return {text:'あしたは なんにち？',sub:'きょうは '+dd+'にち',choices:dateChoices(n1),answer:n1+'にち',layout:'text'};}
+  if(k==='yesterdayDate'){var n2=addDays(d,-1).getDate();
+    return {text:'きのうは なんにち？',sub:'きょうは '+dd+'にち',choices:dateChoices(n2),answer:n2+'にち',layout:'text'};}
+  /* --- いまの じかんたい --- */
+  if(k==='part'){var h=d.getHours(),ans;
+    if(h>=5&&h<11)ans='あさ';else if(h>=11&&h<16)ans='ひる';else if(h>=16&&h<19)ans='ゆうがた';else ans='よる';
+    return {text:'いまは あさ？ ひる？ ゆうがた？ よる？',sub:'そとを みて かんがえてみよう',
+            choices:shuffle(['あさ','ひる','ゆうがた','よる']),answer:ans,layout:'text'};}
+  var hh=d.getHours(),mm=d.getMinutes(),disp=hh+':'+(mm<10?'0'+mm:mm),h12=((hh+11)%12)+1,p2=[];
+  for(var j=1;j<=12;j++) if(j!==h12) p2.push(j);
+  shuffle(p2);
+  return {text:'いま '+disp+' だよ。いまは なんじ？',big:disp,
+          choices:shuffle([h12+'じ',p2[0]+'じ',p2[1]+'じ',p2[2]+'じ']),answer:h12+'じ',layout:'text',
+          sticker:'ji'+h12,hint:': の まえの かずが「じ」だよ'};
+}
+function randTime(level){
+  var h=1+Math.floor(Math.random()*12),m;
+  if(level===1)m=0;
+  else if(level===2)m=pick([0,30,30]);
+  else if(level===3)m=pick([15,45,15,45,15,45,0,30]);
+  else m=pick([15,45,15,45,0,5,10,20,25,30,35,40,50,55]);
+  return {h:h,m:m};
+}
+function sameTime(a,b){return a.h===b.h&&a.m===b.m;}
+function qTokei(level){
+  var t=randTime(level),opts=[t],g=0;
+  while(opts.length<4&&g++<200){
+    var o=randTime(level);
+    if(opts.some(function(x){return sameTime(x,o);})) continue;
+    if(level<=2&&opts.some(function(x){return Math.abs(x.h-o.h)<2&&x.m===o.m;})) continue;
+    opts.push(o);
+  }
+  while(opts.length<4) opts.push(randTime(level));
+  var sk=(t.m===0)?('ji'+(((t.h+11)%12)+1)):('fun'+t.m);
+  var hint='みじかい ピンクの はり＝なんじ／ながい みずいろの はり＝なんふん';
+  if(Math.random()<0.5){
+    return {text:'なんじ？',svg:clockSVG(t.h,t.m),
+      choices:shuffle(opts.map(function(o){return timeLabel(o.h,o.m);})),
+      answer:timeLabel(t.h,t.m),layout:'text',sticker:sk,hint:hint};
+  }
+  return {text:timeLabel(t.h,t.m)+'の とけいは どれ？',
+    choices:shuffle(opts.map(function(o){return {key:o.h+':'+o.m,svg:clockSVG(o.h,o.m,130)};})),
+    answer:t.h+':'+t.m,layout:'clocks',sticker:sk,hint:hint};
+}
+/* ===== おなじ もんだいが なんども でないように =====
+   ようびと ひにち: 16しゅるいを シャッフルした デッキから 1つずつ くばる（1セット10問なので かぶらない）
+   とけい: ランダムせいせいなので、そのセットで すでに でた こたえは ひきなおす */
+function refillDeck(){ state.deck=shuffle(HIBI_KINDS.slice()); }
+function makeQuestion(){
+  if(state.course==='tokei'){
+    var q,key,g=0;
+    do{ q=qTokei(state.level); key=q.layout+'|'+q.answer; }while(state.seen[key]&&++g<40);
+    state.seen[key]=1;
+    return q;
+  }
+  if(!state.deck||!state.deck.length) refillDeck();
+  return qHibi(state.deck.pop());
+}
+
+/* ===================== トップ ===================== */
+var sample=null;
+function renderTop(){
+  /* 表紙の体験問題は「とけいを よむ」かたちに かためる（どれ？ 形式には しない） */
+  var guard=0; do{ sample=qTokei(1); }while(!sample.svg && ++guard<30);
+  var b=getBook(),got=0;
+  BOOKS.forEach(function(bk){bk.items.forEach(function(it){if(b[it.k])got++;});});
+
+  app.innerHTML=
+    '<div class="badges"><span>無料</span><span>登録不要</span><span>広告なし</span><span>オフラインOK</span></div>'+
+    '<div class="hero">'+
+      '<div class="float f1">🕐</div><div class="float f2">📅</div>'+
+      '<div class="titlecard">'+
+        '<p class="eyebrow">TIME STICKER QUIZ</p>'+
+        '<h1>とけい<em>シールクイズ</em></h1>'+
+        '<span class="age">5さい〜しょうがくせい</span>'+
+      '</div>'+
+    '</div>'+
+    '<div class="talkrow"><span class="mascot" id="coverChar"></span>'+
+      '<p class="bubble">おしりんだよ！<br>いっしょに とけい よもう！</p></div>'+
+
+    '<div class="card"><h2>まずは 1もん やってみよう！</h2>'+
+      '<div class="clock">'+sample.svg+'</div>'+
+      '<p class="qt" style="margin-top:10px">なんじ？</p>'+
+      '<div class="grid" id="sample">'+sample.choices.map(function(c){
+        return '<button class="a" data-key="'+esc(c)+'">'+esc(c)+'</button>';
+      }).join('')+'</div>'+
+      '<p class="msg" id="smsg"></p></div>'+
+
+    '<div class="courses" id="courses">'+COURSES.map(function(c){
+      return '<button class="cbtn" data-c="'+c.id+'" aria-pressed="'+(c.id===state.course)+'">'+
+        '<span class="em">'+c.em+'</span><span>'+c.name+'<small>'+c.note+'</small></span></button>';
+    }).join('')+'</div>'+
+    '<div id="levelbox"></div>'+
+
+    '<button class="start" id="start">はじめる！<small>10もんずつ・なんかいでも あそべる</small></button>'+
+    '<button class="linkbtn" id="book">📒 シールずかんを みる　'+got+' こ</button>'+
+
+    '<a class="promo" href="../eigo-quiz/"><span class="em">🔤</span>'+
+      '<span><b>えいご シールクイズ</b><i>ぜんぶで 370もん・おんせいつき</i></span><span class="arw">→</span></a>'+
+    '<a class="promo" href="../sansu-quiz/"><span class="em">➕</span>'+
+      '<span><b>たしざんクイズ</b><i>くりあがりも ひっ算で</i></span><span class="arw">→</span></a>'+
+
+    '<p class="foot">1セット10問・約2分。日付と時刻は日本時間で判定します。<br>'+
+      '6歳の娘のために作った無料のとけいクイズです ／ '+
+      '<a href="./for-parents/">おうちの方へ</a></p>';
+
+  paintMascots();
+
+  Array.prototype.forEach.call(app.querySelectorAll('#sample .a'),function(btn){
+    btn.onclick=function(){
+      if(btn.parentNode.getAttribute('data-done')) return;
+      btn.parentNode.setAttribute('data-done','1');
+      var m=document.getElementById('smsg');
+      if(btn.getAttribute('data-key')===sample.answer){
+        btn.classList.add('ok','pop'); m.textContent='せいかい！ この ちょうしで はじめよう';
+        mascotReact('cheer');
+      }else{
+        btn.classList.add('ng');
+        Array.prototype.forEach.call(app.querySelectorAll('#sample .a'),function(x){
+          if(x.getAttribute('data-key')===sample.answer) x.classList.add('ok');});
+        m.innerHTML='こたえは <b>'+esc(sample.answer)+'</b>　みじかい ピンクの はりを みてね';
+        mascotReact('oops');
+      }
+    };
+  });
+  Array.prototype.forEach.call(app.querySelectorAll('.cbtn'),function(b2){
+    b2.onclick=function(){ state.course=b2.getAttribute('data-c'); renderTop(); };
+  });
+  document.getElementById('start').onclick=startQuiz;
+  document.getElementById('book').onclick=function(){ renderBook(0); };
+  renderLevelBox();
+}
+/* SVGは innerHTML でインライン注入する（<use> は使わない） */
+function paintMascots(){
+  Array.prototype.forEach.call(document.querySelectorAll('.mascot'),function(e){ e.innerHTML=MASCOT; });
+}
+function renderLevelBox(){
+  var box=document.getElementById('levelbox');
+  if(state.course!=='tokei'){ box.innerHTML=''; return; }
+  box.innerHTML='<div class="courses">'+LEVELS.map(function(l){
+    return '<button class="cbtn" data-lv="'+l.n+'" aria-pressed="'+(l.n===state.level)+'">'+
+      '<span class="em">'+l.n+'</span><span>'+l.name+'<small>'+l.note+'</small></span></button>';
+  }).join('')+'</div>';
+  Array.prototype.forEach.call(box.querySelectorAll('.cbtn'),function(b){
+    b.onclick=function(){ state.level=parseInt(b.getAttribute('data-lv'),10); renderLevelBox(); };
+  });
+}
+
+/* ===================== クイズ ===================== */
+function startQuiz(){
+  state.i=0; state.right=0; state.streak=0; state.best=0;
+  state.seen={}; refillDeck();   /* 1セットごとに かぶりチェックを リセット */
+  nextQuestion();
+}
+function nextQuestion(){
+  if(state.i>=state.total){ renderPageDone(); return; }
+  state.q=makeQuestion(); state.locked=false; state.hinted=false; renderQuestion();
+}
+function renderQuestion(){
+  var q=state.q, medals=load('tokei_medals',0);
+  var body='';
+  if(q.svg) body+='<div class="clock">'+q.svg+'</div>';
+  if(q.big) body+='<div class="big">'+esc(q.big)+'</div>';
+  var answers = (q.layout==='clocks')
+    ? '<div class="minis">'+q.choices.map(function(c){return '<button class="mini" data-key="'+esc(c.key)+'">'+c.svg+'</button>';}).join('')+'</div>'
+    : '<div class="grid">'+q.choices.map(function(c){return '<button class="a" data-key="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>';
+
+  app.innerHTML=
+    '<div class="hd"><button class="quit">やめる</button>'+
+      '<span class="medal">🏅 '+medals+' こ</span>'+
+      '<span class="page">1ページめ '+state.i+' / '+state.total+'</span></div>'+
+    '<div class="pbar"><i style="width:'+(state.i/state.total*100)+'%"></i></div>'+
+    '<p class="streak">'+(state.streak>=3?state.streak+'れんぞく！':'')+'</p>'+
+    '<div class="card"><p class="qt">'+esc(q.text)+'</p>'+
+      (q.sub?'<p class="qsub">'+esc(q.sub)+'</p>':'')+body+'</div>'+
+    answers+
+    '<p class="msg" id="msg"></p>'+
+    (q.hint?'<button class="hintbtn" id="hint">ヒント</button><p class="hinttext" id="hinttext"></p>':'');
+
+  app.querySelector('.quit').onclick=renderTop;
+  var hb=document.getElementById('hint');
+  if(hb) hb.onclick=function(){ state.hinted=true; document.getElementById('hinttext').textContent=q.hint; hb.style.display='none'; };
+  Array.prototype.forEach.call(app.querySelectorAll('[data-key]'),function(b){ b.onclick=function(){answer(b);}; });
+}
+function answer(btn){
+  if(state.locked) return; state.locked=true;
+  var q=state.q, msg=document.getElementById('msg');
+  if(btn.getAttribute('data-key')===q.answer){
+    btn.classList.add('ok','pop');
+    state.right++; state.streak++; if(state.streak>state.best) state.best=state.streak;
+    if(!state.hinted) addSticker(q.sticker);
+    msg.textContent = state.streak>=3 ? 'せいかい！ '+state.streak+'れんぞく！' : 'せいかい！';
+    state.i++; setTimeout(nextQuestion,850); return;
+  }
+  btn.classList.add('ng'); state.streak=0;
+  Array.prototype.forEach.call(app.querySelectorAll('[data-key]'),function(b){
+    if(b.getAttribute('data-key')===q.answer) b.classList.add('ok');});
+  var label = (q.layout==='clocks')
+    ? timeLabel(parseInt(q.answer.split(':')[0],10),parseInt(q.answer.split(':')[1],10)) : q.answer;
+  msg.innerHTML='こたえは <b>'+esc(label)+'</b>';
+  state.i++;
+  var nx=document.createElement('button'); nx.className='next'; nx.textContent='つぎへ';
+  nx.onclick=nextQuestion; app.appendChild(nx); nx.focus();
+}
+
+/* 10問おわり：子どもが押すまで すすまない */
+function renderPageDone(){
+  var m=load('tokei_medals',0)+1; save('tokei_medals',m);
+  var rest=needRest(); if(rest) restShown=true;
+  app.innerHTML=
+    '<div class="card">'+
+      '<h2>'+(rest?'ちょっと きゅうけい':'1ページ かんせい！')+'</h2>'+
+      '<p class="qt">'+(rest?'15ふん あそんだよ！':'よく できました！')+'</p>'+
+      '<div class="score pop">'+state.right+' / '+state.total+'</div>'+
+      '<p class="qsub">'+(rest?'おめめを やすませて、のびを しよう！':(state.best>=3?'さいこう '+state.best+'れんぞく！':'シールが ふえたよ'))+'</p>'+
+      '<div style="display:flex;justify-content:center;margin-top:12px">'+
+        '<span class="mascot sm'+(rest?'':' cheer')+'"></span></div>'+
+    '</div>'+
+    '<button class="start" id="again">'+(rest?'もうすこし あそぶ':'つぎの 10もん！')+'</button>'+
+    '<button class="linkbtn" id="book">📒 シールずかんを みる</button>'+
+    '<button class="linkbtn" id="top">きょうは おしまい</button>';
+  paintMascots();
+  document.getElementById('again').onclick=startQuiz;
+  document.getElementById('book').onclick=function(){ renderBook(0); };
+  document.getElementById('top').onclick=renderTop;
+}
+
+/* ===================== シールずかん ===================== */
+function renderBook(ti){
+  var b=getBook(), bk=BOOKS[ti], got=0;
+  var cells=bk.items.map(function(it){
+    var c=b[it.k]||0; if(c>0) got++;
+    var cls=c>=3?'slot gold':(c>0?'slot got':'slot');
+    return '<div class="'+cls+'"><span class="s">'+(c>0?it.s:'･')+'</span>'+esc(it.label)+'</div>';
+  }).join('');
+  app.innerHTML=
+    '<div class="hd"><button class="quit">もどる</button><span class="medal">🏅 '+load('tokei_medals',0)+' こ</span></div>'+
+    '<h1 style="font-size:22px;text-align:center;margin-bottom:12px">📒 シールずかん</h1>'+
+    '<div class="tabs">'+BOOKS.map(function(x,i){
+      return '<button class="tab" data-t="'+i+'" aria-pressed="'+(i===ti)+'">'+x.emoji+' '+x.name+'</button>';
+    }).join('')+'</div>'+
+    '<div class="book">'+cells+'</div>'+
+    '<p class="count">'+got+' / '+bk.items.length+' あつめた<br>おなじ シールに 3かい せいかいすると きんいろに なるよ</p>';
+  app.querySelector('.quit').onclick=renderTop;
+  Array.prototype.forEach.call(app.querySelectorAll('.tab'),function(t){
+    t.onclick=function(){ renderBook(parseInt(t.getAttribute('data-t'),10)); };
+  });
+}
+
+renderTop();
+
+if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){})});
+</script>
+</body>
+</html>
